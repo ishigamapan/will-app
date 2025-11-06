@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: will-app
+    env: python
+    plan: free
+    buildCommand: |
+      apt-get update && apt-get install -y libpango-1.0-0 libgdk-pixbuf2.0-0 libcairo2 libffi-dev shared-mime-info
+      pip install -r requirements.txt
+    startCommand: python app.py

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      font-family: "IPAexMincho", serif;
+      margin: 50px;
+      line-height: 1.9;
+      font-size: 14pt;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 20pt;
+    }
+    .section {
+      margin-bottom: 25px;
+    }
+    ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+    li {
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>遺言書</h1>
+
+  <div class="section">
+    私、{{ testator }} は、以下の者を相続人とします。<br>
+    <ul>
+      {% for heir in heirs %}
+        <li>・{{ heir }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="section">
+    次の財産について、次のとおり相続を指定します。<br>
+    <ul>
+      {% for item, receiver in inheritance %}
+        <li>{{ item }} は {{ receiver }} に相続させます。</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="section">
+    遺言者は遺言者の所有する上記に記載のない財産については、最初に記載した相続人に相続させる。
+  </div>
+
+  <div class="section" style="text-align: right;">
+    作成日：＿＿＿＿年＿＿月＿＿日<br>
+    遺言者署名：＿＿＿＿＿＿＿＿＿＿＿＿
+  </div>
+</body>
+</html>
